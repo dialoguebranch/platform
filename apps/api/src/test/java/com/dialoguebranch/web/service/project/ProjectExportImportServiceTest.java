@@ -126,7 +126,7 @@ class ProjectExportImportServiceTest {
 	}
 
 	@Test
-	void importPreservesExportedVersionNumberInsteadOfRestartingAtOne() throws Exception {
+	void importAlwaysStartsAtVersionOneRegardlessOfTheExportedVersionNumber() throws Exception {
 		DBProject project = createAndPublishSimpleProject("import-version-test");
 
 		// Publish a second time (no draft changes needed) to advance the project to version 2 —
@@ -153,9 +153,10 @@ class ProjectExportImportServiceTest {
 		entityManager.flush();
 		entityManager.clear();
 		DBProject reloaded = projectService.findBySlug("import-version-test").orElseThrow();
-		assertEquals(2, reloaded.getLatestVersion().getVersionNumber(),
-				"Import should preserve the exported archive's stated version number (2), not " +
-						"restart the new project at version 1");
+		assertEquals(1, reloaded.getLatestVersion().getVersionNumber(),
+				"The published version number is a database-only concept with no meaning in an " +
+						"exported archive — import must start fresh at version 1, even though the " +
+						"original project it was exported from had reached version 2");
 	}
 
 	@Test
