@@ -144,11 +144,12 @@ class DraftProjectServiceTest {
 		DBDraftTranslationLanguage existing = draftProjectService.addDraftLanguage(project, "Dutch", "nl");
 
 		DBProject updated = draftProjectService.updateDraft(project, "New Name", "New description",
-				List.of(), List.of(addPayload("German", "de-DE")),
+				"New Label", List.of(), List.of(addPayload("German", "de-DE")),
 				List.of(updatePayload(existing, "Dutch (Netherlands)", "nl")), null);
 
 		assertEquals("New Name", updated.getDraftDisplayName());
 		assertEquals("New description", updated.getDraftDescription());
+		assertEquals("New Label", updated.getDraftLabel());
 		assertEquals("Dutch (Netherlands)",
 				draftProjectService.findDraftLanguage(project, "nl").orElseThrow().getTranslationLanguageName());
 		assertTrue(draftProjectService.findDraftLanguage(project, "de-DE").isPresent());
@@ -162,7 +163,7 @@ class DraftProjectServiceTest {
 		// Two additions claiming the same code — the batch as a whole must be rejected, and the
 		// (valid) display name change and the (valid) first addition must NOT be half-applied.
 		assertThrows(BadRequestException.class, () -> draftProjectService.updateDraft(project,
-				"Should Not Be Saved", "",
+				"Should Not Be Saved", "", "",
 				List.of(),
 				List.of(addPayload("Dutch", "nl"), addPayload("Dutch (again)", "nl")),
 				List.of(), null));
@@ -183,7 +184,7 @@ class DraftProjectServiceTest {
 		// other language) — only the batch's FINAL state has no conflict. A sequential,
 		// mutate-and-check validation would incorrectly reject this.
 		draftProjectService.updateDraft(project, project.getDraftDisplayName(),
-				project.getDraftDescription(), List.of(), List.of(),
+				project.getDraftDescription(), project.getDraftLabel(), List.of(), List.of(),
 				List.of(updatePayload(languageA, "Dutch", "de"), updatePayload(languageB, "German", "nl")), null);
 
 		assertEquals("de",
@@ -204,7 +205,7 @@ class DraftProjectServiceTest {
 		// either silently dropping the rename or crashing on a remove-then-merge conflict.
 		assertThrows(BadRequestException.class, () -> draftProjectService.updateDraft(project,
 				project.getDraftDisplayName(), project.getDraftDescription(),
-				List.of(language.getId()), List.of(),
+				project.getDraftLabel(), List.of(language.getId()), List.of(),
 				List.of(updatePayload(language, "Dutch (Netherlands)", "nl-NL")), null));
 
 		// Nothing applied: the language is untouched, neither removed nor renamed.
@@ -242,7 +243,7 @@ class DraftProjectServiceTest {
 		}
 
 		draftProjectService.updateDraft(project, project.getDraftDisplayName(),
-				project.getDraftDescription(), List.of(), List.of(),
+				project.getDraftDescription(), project.getDraftLabel(), List.of(), List.of(),
 				List.of(updatePayload(language, "Dutch", "nl-NL")), null);
 
 		PublishService.PublishResult secondPublish = publishService.publish(project, null);
@@ -280,7 +281,7 @@ class DraftProjectServiceTest {
 		}
 
 		draftProjectService.updateDraft(project, project.getDraftDisplayName(),
-				project.getDraftDescription(), List.of(), List.of(),
+				project.getDraftDescription(), project.getDraftLabel(), List.of(), List.of(),
 				List.of(updatePayload(language, "Dutch", "nl-NL")), null);
 		PublishService.PublishResult secondPublish = publishService.publish(project, null);
 		if (!secondPublish.isSuccess()) {
@@ -309,8 +310,9 @@ class DraftProjectServiceTest {
 		// Never published, so removing it hard-deletes it immediately and genuinely frees "nl".
 
 		DBProject updated = draftProjectService.updateDraft(project, project.getDraftDisplayName(),
-				project.getDraftDescription(), List.of(language.getId()),
-				List.of(addPayload("Dutch (new)", "nl")), List.of(), null);
+				project.getDraftDescription(), project.getDraftLabel(),
+				List.of(language.getId()), List.of(addPayload("Dutch (new)", "nl")), List.of(),
+				null);
 
 		assertTrue(draftProjectService.findDraftLanguage(project, "nl").isPresent());
 		assertFalse(draftProjectService.findDraftLanguage(project, "nl").orElseThrow().getIsDeleted());

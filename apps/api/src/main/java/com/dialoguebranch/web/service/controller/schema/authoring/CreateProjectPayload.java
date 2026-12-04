@@ -41,6 +41,7 @@ public class CreateProjectPayload {
 	private String slug;
 	private String displayName;
 	private String description;
+	private String label;
 	private String sourceLanguageCode;
 	private String sourceLanguageName;
 
@@ -85,6 +86,20 @@ public class CreateProjectPayload {
 	 * @param description the description of the project to create.
 	 */
 	public void setDescription(String description) { this.description = description; }
+
+	/**
+	 * Returns the free-form label of the project to create.
+	 *
+	 * @return the free-form label of the project to create.
+	 */
+	public String getLabel() { return label; }
+
+	/**
+	 * Sets the free-form label of the project to create.
+	 *
+	 * @param label the free-form label of the project to create.
+	 */
+	public void setLabel(String label) { this.label = label; }
 
 	/**
 	 * Returns the language code (e.g. {@code "en"}) of the project's source language.

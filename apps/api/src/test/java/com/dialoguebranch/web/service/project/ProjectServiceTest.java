@@ -101,7 +101,7 @@ class ProjectServiceTest {
 	@Test
 	void aNewProjectsStarterDialogueSaysItWasGeneratedAutomatically() {
 		DBProject project = projectService.createProjectWithStarterDialogue("starter-test",
-				"Starter Test", "", "en", "English");
+				"Starter Test", "", "", "en", "English");
 
 		DBDraftDialogue dialogue = draftDialogueService.findDialogue(project, "default")
 				.orElseThrow();

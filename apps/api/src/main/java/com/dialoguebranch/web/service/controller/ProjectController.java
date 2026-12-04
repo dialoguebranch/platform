@@ -185,14 +185,15 @@ public class ProjectController {
 	}
 
 	/**
-	 * Creates a new project with the given slug, display name, description, and source
+	 * Creates a new project with the given slug, display name, description, label, and source
 	 * language, along with a starter draft dialogue to get the project off the ground.
 	 *
 	 * @param request the HTTP request (to retrieve authentication headers).
 	 * @param response the HTTP response (to add header WWW-Authenticate in case of a 401
 	 *                 Unauthorized error).
 	 * @param version the API version to use, e.g. '1'.
-	 * @param payload the new project's slug, display name, description, and source language.
+	 * @param payload the new project's slug, display name, description, label, and source
+	 *                language.
 	 * @return the newly created project.
 	 * @throws HttpException if required fields are missing, a project with the given slug
 	 * already exists, or the user is not authorized.
@@ -220,27 +221,27 @@ public class ProjectController {
 						throw new ConflictException(
 								"A project with slug '" + payload.getSlug() + "' already exists.");
 					return projectService.createProjectWithStarterDialogue(payload.getSlug(),
-							payload.getDisplayName(), payload.getDescription(),
+							payload.getDisplayName(), payload.getDescription(), payload.getLabel(),
 							payload.getSourceLanguageCode(), payload.getSourceLanguageName());
 				},
 				version, response, "", Permission.PROJECT_CREATE);
 	}
 
 	/**
-	 * Updates a project's draft display name and description. This is the working copy edited in
-	 * Authoring Mode — it does not affect the project's published display name/description until
-	 * the project is next published (see {@link PublishController}).
+	 * Updates a project's draft display name, description and label. This is the working copy
+	 * edited in Authoring Mode — it does not affect the project's published display
+	 * name/description/label until the project is next published (see {@link PublishController}).
 	 *
 	 * @param request the HTTP request (to retrieve authentication headers).
 	 * @param response the HTTP response (to add header WWW-Authenticate in case of a 401
 	 *                 Unauthorized error).
 	 * @param version the API version to use, e.g. '1'.
 	 * @param projectSlug the unique slug of the project to update.
-	 * @param payload the new draft display name and description for the project.
+	 * @param payload the new draft display name, description and label for the project.
 	 * @return the updated project.
 	 * @throws HttpException if the project does not exist or the user is not authorized.
 	 */
-	@Operation(summary = "Update a project's draft display name and description.")
+	@Operation(summary = "Update a project's draft display name, description and label.")
 	@Parameter(name = "version", hidden = true)
 	@PostMapping("/update-project")
 	public DBProject updateProject(
@@ -257,7 +258,8 @@ public class ProjectController {
 							.orElseThrow(() -> new NotFoundException(
 									"Project not found: " + projectSlug));
 					return draftProjectService.updateDraftMetadata(project,
-							payload.getDisplayName(), payload.getDescription());
+							payload.getDisplayName(), payload.getDescription(),
+							payload.getLabel());
 				},
 				version, response, "", Permission.PROJECT_UPDATE);
 	}
@@ -362,10 +364,10 @@ public class ProjectController {
 
 	/**
 	 * Applies a whole "Save Draft" batch from the Configure Project window in one atomic request:
-	 * the project's draft display name/description, translation languages to remove, translation
-	 * languages to add, and existing translation languages to rename (name and/or code). The
-	 * entire batch is validated up front; if any part of it is invalid, none of it is applied (see
-	 * {@link DraftProjectService#updateDraft}).
+	 * the project's draft display name/description/label, translation languages to remove,
+	 * translation languages to add, and existing translation languages to rename (name and/or
+	 * code). The entire batch is validated up front; if any part of it is invalid, none of it is
+	 * applied (see {@link DraftProjectService#updateDraft}).
 	 *
 	 * @param request the HTTP request (to retrieve authentication headers).
 	 * @param response the HTTP response (to add header WWW-Authenticate in case of a 401
@@ -396,9 +398,9 @@ public class ProjectController {
 							.orElseThrow(() -> new NotFoundException(
 									"Project not found: " + projectSlug));
 					return draftProjectService.updateDraft(project, payload.getDisplayName(),
-							payload.getDescription(), payload.getRemoveLanguageIds(),
-							payload.getAddLanguages(), payload.getUpdateLanguages(),
-							payload.getSpeakers());
+							payload.getDescription(), payload.getLabel(),
+							payload.getRemoveLanguageIds(), payload.getAddLanguages(),
+							payload.getUpdateLanguages(), payload.getSpeakers());
 				},
 				version, response, "", Permission.PROJECT_UPDATE);
 	}

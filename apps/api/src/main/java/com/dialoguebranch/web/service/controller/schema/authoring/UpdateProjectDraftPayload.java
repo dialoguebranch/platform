@@ -33,10 +33,11 @@ import java.util.UUID;
 
 /**
  * Request payload for {@code /project/update-draft}: every change a "Save Draft" in the Configure
- * Project window can make in one batch — the project's display name/description, translation
- * languages to remove, translation languages to add, and existing translation languages to rename
- * (name and/or code) — applied atomically: the whole batch is validated up front, and either all
- * of it is applied or none of it is (see {@code DraftProjectService#updateDraft}).
+ * Project window can make in one batch — the project's display name/description/label,
+ * translation languages to remove, translation languages to add, and existing translation
+ * languages to rename (name and/or code) — applied atomically: the whole batch is validated up
+ * front, and either all of it is applied or none of it is (see
+ * {@code DraftProjectService#updateDraft}).
  *
  * @author Harm op den Akker
  */
@@ -47,6 +48,7 @@ public class UpdateProjectDraftPayload {
 
 	private String displayName;
 	private String description;
+	private String label;
 	private List<UUID> removeLanguageIds;
 	private List<AddTranslationLanguagePayload> addLanguages;
 	private List<UpdateDraftLanguagePayload> updateLanguages;
@@ -79,6 +81,20 @@ public class UpdateProjectDraftPayload {
 	 * @param description the new draft description for the project.
 	 */
 	public void setDescription(String description) { this.description = description; }
+
+	/**
+	 * Returns the new draft label for the project.
+	 *
+	 * @return the new draft label for the project.
+	 */
+	public String getLabel() { return label; }
+
+	/**
+	 * Sets the new draft label for the project.
+	 *
+	 * @param label the new draft label for the project.
+	 */
+	public void setLabel(String label) { this.label = label; }
 
 	/**
 	 * Returns the ids of existing draft translation languages to mark pending deletion.

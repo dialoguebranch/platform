@@ -7,6 +7,13 @@ and this project adheres to a single monorepo-wide version declared in `global.j
 
 ## [Unreleased]
 
+### Added
+
+- Web service: a project's free-form label is now stored in the database, alongside its display
+  name and description — as an editable draft copy, and as a per-version published snapshot
+  (`create-project`, `update-project` and `update-draft` all accept it; `export-project` carries it
+  through unchanged) ([#505](https://github.com/dialoguebranch/platform/issues/505)).
+
 ### Changed
 
 - Core: **Breaking:** `dlb-project.xml`'s free-form `version` attribute (and `ProjectMetaData`'s

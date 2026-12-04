@@ -85,6 +85,8 @@ public class DBProjectVersion {
 	@Column(columnDefinition = "TEXT")
 	private String description;
 
+	private String label;
+
 	@OneToMany(mappedBy = "version")
 	@JsonIgnore
 	private Set<DBPublishedDialogue> publishedDialogues = new HashSet<>();
@@ -243,6 +245,24 @@ public class DBProjectVersion {
 	 */
 	public void setDescription(String description) {
 		this.description = description;
+	}
+
+	/**
+	 * Returns the free-form label this project had at the time this version was published.
+	 *
+	 * @return the published label.
+	 */
+	public String getLabel() {
+		return label;
+	}
+
+	/**
+	 * Sets the free-form label this project had at the time this version was published.
+	 *
+	 * @param label the published label.
+	 */
+	public void setLabel(String label) {
+		this.label = label;
 	}
 
 	/**

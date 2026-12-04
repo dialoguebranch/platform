@@ -263,7 +263,8 @@ public class ProjectSeedService {
 	 * this method does not repeat either check.</p>
 	 *
 	 * @param slug         the unique slug for the new project.
-	 * @param metaData     the parsed project metadata (display name, description and language map).
+	 * @param metaData     the parsed project metadata (display name, description, label and
+	 *                     language map).
 	 * @param scriptLoader the source to read {@code .dlb}/{@code .json} files from.
 	 * @return the newly created and published project.
 	 * @throws IOException           if {@code scriptLoader}'s files cannot be listed.
@@ -282,7 +283,8 @@ public class ProjectSeedService {
 					"': dlb-project.xml has no <source-language>.");
 		}
 		DBProject project = projectService.createProject(slug, metaData.getName(),
-				metaData.getDescription(), source.getCode(), source.getName());
+				metaData.getDescription(), metaData.getLabel(), source.getCode(),
+				source.getName());
 
 		// -- Step 4: Store translation languages (as drafts — reconciled into the published
 		// registry alongside everything else when this project is published in step 7) --

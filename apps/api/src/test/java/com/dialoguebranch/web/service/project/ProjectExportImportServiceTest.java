@@ -204,6 +204,10 @@ class ProjectExportImportServiceTest {
 
 		assertEquals(seedMetaData.getName(), exportedMetaData.getName());
 		assertEquals(seedMetaData.getDescription(), exportedMetaData.getDescription());
+		// The seed's hand-authored label round-trips through publish and export unchanged — unlike
+		// the published version number, a label has no special meaning for the Web Service to
+		// override (see ProjectSeedService#createAndPublishProject).
+		assertEquals(seedMetaData.getLabel(), exportedMetaData.getLabel());
 		assertEquals("default-test", exportedMetaData.getSlug());
 		assertEquals(seedMetaData.getLanguageMap().getSourceLanguage().getCode(),
 				exportedMetaData.getLanguageMap().getSourceLanguage().getCode());
@@ -235,7 +239,7 @@ class ProjectExportImportServiceTest {
 	void importStoresHandWrittenScriptsAsCorrectDraftNodes() throws Exception {
 		String xml = """
 				<?xml version="1.0" encoding="UTF-8"?>
-				<dlb-project name="Hand Written" slug="import-hand-written" version="1">
+				<dlb-project name="Hand Written" slug="import-hand-written" label="1">
 				  <description>Scripts as people write them.</description>
 				  <language-map>
 					<source-language name="English" code="en"/>
@@ -263,7 +267,7 @@ class ProjectExportImportServiceTest {
 	void preambleSurvivesImportPublishExportAndImportAgain() throws Exception {
 		String xml = """
 				<?xml version="1.0" encoding="UTF-8"?>
-				<dlb-project name="Preamble" slug="import-preamble" version="1">
+				<dlb-project name="Preamble" slug="import-preamble" label="1">
 				  <description>A script with a preamble.</description>
 				  <language-map>
 					<source-language name="English" code="en"/>
@@ -301,7 +305,7 @@ class ProjectExportImportServiceTest {
 	void importRejectsProjectMarkerFileWithoutSlugAttribute() {
 		String xmlWithoutSlug = """
 				<?xml version="1.0" encoding="UTF-8"?>
-				<dlb-project name="No Slug" version="1">
+				<dlb-project name="No Slug" label="1">
 				  <description>No slug attribute.</description>
 				  <language-map>
 					<source-language name="English" code="en"/>
@@ -385,7 +389,7 @@ class ProjectExportImportServiceTest {
 	private static String projectXml(String slug) {
 		return """
 				<?xml version="1.0" encoding="UTF-8"?>
-				<dlb-project name="Finder" slug="%s" version="1">
+				<dlb-project name="Finder" slug="%s" label="1">
 				  <description>Zipped on macOS.</description>
 				  <language-map>
 					<source-language name="English" code="en"/>

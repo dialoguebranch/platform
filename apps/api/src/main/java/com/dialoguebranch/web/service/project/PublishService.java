@@ -240,6 +240,7 @@ public class PublishService {
 		version.setPublishedBy(publishedBy);
 		version.setDisplayName(project.getDraftDisplayName());
 		version.setDescription(project.getDraftDescription());
+		version.setLabel(project.getDraftLabel());
 		// Snapshot the draft speakers (#394), in their order
 		for (DBDraftSpeaker draftSpeaker : project.getDraftSpeakers()) {
 			DBPublishedSpeaker speaker = new DBPublishedSpeaker();

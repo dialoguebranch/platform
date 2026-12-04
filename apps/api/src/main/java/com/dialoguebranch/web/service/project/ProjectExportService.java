@@ -121,11 +121,8 @@ public class ProjectExportService {
 				.orElseThrow(() -> new NotFoundException(
 						"Project version not found: " + project.getLatestVersion().getId()));
 
-		// The published version number is a database-only concept, meaningless once exported to a
-		// set of files — it has no value to carry into metaData's free-form `version` label, and
-		// re-importing never tries to resume at it (see ProjectSeedService.createAndPublishProject).
 		ProjectMetaData metaData = new ProjectMetaData(version.getDisplayName(),
-				version.getDescription(), "");
+				version.getDescription(), version.getLabel() != null ? version.getLabel() : "");
 		metaData.setSlug(project.getSlug());
 
 		Language source = new Language(project.getSourceLanguageName(), project.getSourceLanguageCode());
