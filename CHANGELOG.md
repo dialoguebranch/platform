@@ -9,7 +9,7 @@ and this project adheres to a single monorepo-wide version declared in `global.j
 
 ### Fixed
 
-- Web service: **Internal API:** a seeded or imported project always starts fresh at published
+- Web service: **Breaking:** a seeded or imported project always starts fresh at published
   version 1. A `dlb-project.xml` with a plain-integer `version` attribute (as a hand-authored seed
   can have, or an exported archive always did) no longer gets published at that number instead —
   the published version is a database-only concept with no meaning in a set of files.
