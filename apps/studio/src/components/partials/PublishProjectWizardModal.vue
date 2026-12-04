@@ -145,7 +145,7 @@ function submitPublish() {
                             project version from it. That version immediately becomes what runs live
                             &mdash; replacing what's currently published &mdash; and this cannot be
                             undone. Any pending changes to the project's settings &mdash; its
-                            display name, description, and translation languages, from the
+                            display name, description, label, and translation languages, from the
                             Configure Project window &mdash; are published at the same time.
                         </p>
                         <p class="text-sm text-grey-dark">

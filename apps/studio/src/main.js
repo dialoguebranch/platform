@@ -23,7 +23,7 @@ import {
     faFileImport, faFileLines, faFileZipper, faFingerprint, faFlagCheckered, faFlask, faFolder,
     faFolderMinus, faFolderOpen, faHeading, faLanguage, faLock, faMagnifyingGlass, faParagraph, faPen,
     faPlay, faPlus, faQuestion, faRightFromBracket, faRocket, faRotateLeft, faRotateRight, faSatelliteDish,
-    faServer, faSliders, faTrash, faTriangleExclamation, faUser, faUserGear, faUserLock,
+    faServer, faSliders, faTag, faTrash, faTriangleExclamation, faUser, faUserGear, faUserLock,
     faUserXmark, faUsers, faVenusMars, faWandMagicSparkles, faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { faComment, faComments, faCopy } from '@fortawesome/free-regular-svg-icons';
@@ -36,7 +36,7 @@ library.add(
     faFileImport, faFileLines, faFileZipper, faFingerprint, faFlagCheckered, faFlask, faFolder,
     faFolderMinus, faFolderOpen, faHeading, faLanguage, faLock, faMagnifyingGlass, faParagraph, faPen,
     faPlay, faPlus, faQuestion, faRightFromBracket, faRocket, faRotateLeft, faRotateRight, faSatelliteDish,
-    faServer, faSliders, faTrash, faTriangleExclamation, faUser, faUserGear, faUserLock,
+    faServer, faSliders, faTag, faTrash, faTriangleExclamation, faUser, faUserGear, faUserLock,
     faUserXmark, faUsers, faVenusMars, faWandMagicSparkles, faXmark,
     faComment, faComments, faCopy,
 );

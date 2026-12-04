@@ -13,6 +13,9 @@ and this project adheres to a single monorepo-wide version declared in `global.j
   name and description — as an editable draft copy, and as a per-version published snapshot
   (`create-project`, `update-project` and `update-draft` all accept it; `export-project` carries it
   through unchanged) ([#505](https://github.com/dialoguebranch/platform/issues/505)).
+- Studio: a project's label can be set in the Configure Project window, next to its display name
+  and description, and its latest published label is shown alongside the published version number
+  ([#505](https://github.com/dialoguebranch/platform/issues/505)).
 
 ### Changed
 

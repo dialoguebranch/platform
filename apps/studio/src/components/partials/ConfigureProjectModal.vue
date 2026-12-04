@@ -29,9 +29,11 @@ const activeTab = ref('general'); // 'general' | 'languages' | 'speakers'
 
 const displayName = ref('');
 const description = ref('');
-// Snapshots taken on load, used only to detect unsaved changes to displayName/description below.
+const label = ref('');
+// Snapshots taken on load, used only to detect unsaved changes to displayName/description/label below.
 const originalDisplayName = ref('');
 const originalDescription = ref('');
+const originalLabel = ref('');
 const latestVersion = ref(null);
 const sourceLanguageCode = ref('');
 const sourceLanguageName = ref('');
@@ -110,6 +112,7 @@ const speakersChanged = computed(() => speakersDiffer(speakers.value, originalSp
 const hasUnsavedChanges = computed(() =>
     displayName.value !== originalDisplayName.value
     || description.value !== originalDescription.value
+    || label.value !== originalLabel.value
     || removedLanguageIds.value.size > 0
     || newLanguages.value.length > 0
     || updatedLanguages.value.size > 0
@@ -145,8 +148,10 @@ function load() {
         .then((project) => {
             displayName.value = project.draftDisplayName ?? project.latestVersion?.displayName ?? '';
             description.value = project.draftDescription ?? project.latestVersion?.description ?? '';
+            label.value = project.draftLabel ?? project.latestVersion?.label ?? '';
             originalDisplayName.value = displayName.value;
             originalDescription.value = description.value;
+            originalLabel.value = label.value;
             latestVersion.value = project.latestVersion ?? null;
             sourceLanguageCode.value = project.sourceLanguageCode ?? '';
             sourceLanguageName.value = project.sourceLanguageName ?? '';
@@ -189,6 +194,7 @@ function onSave() {
     const payload = {
         displayName: displayName.value,
         description: description.value,
+        label: label.value,
         removeLanguageIds: [...removedLanguageIds.value],
         addLanguages: newLanguages.value.map((t) => ({
             translationLanguageName: t.name,
@@ -217,6 +223,7 @@ function onSave() {
             updatedLanguages.value = new Map();
             originalDisplayName.value = displayName.value;
             originalDescription.value = description.value;
+            originalLabel.value = label.value;
             speakers.value.forEach((s) => { s.previousName = s.name; });
             originalSpeakers.value = speakers.value.map((s) => ({ ...s }));
             emit('saved', { slug: updated.slug, displayName: updated.draftDisplayName, renamedSpeakers });
@@ -576,6 +583,15 @@ function confirmRemoveTranslationLanguage() {
                                 ></textarea>
                             </div>
 
+                            <!-- Label -->
+                            <div>
+                                <label class="flex items-center gap-1.5 font-title font-bold text-sm text-orange-darker mb-1">
+                                    <FontAwesomeIcon icon="fa-solid fa-tag" class="text-xs" />
+                                    Label
+                                </label>
+                                <TextInput class="w-full" v-model="label" placeholder="e.g. v0.1.0 (optional, has no effect on publishing)" />
+                            </div>
+
                             <!-- Published version info (read-only) -->
                             <div v-if="latestVersion" class="flex flex-col gap-2">
                                 <label class="flex items-center gap-1.5 font-title font-bold text-sm text-orange-darker">
@@ -583,8 +599,10 @@ function confirmRemoveTranslationLanguage() {
                                     Latest Published Version
                                 </label>
                                 <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 font-mono text-xs text-grey-dark bg-grey-lighter border border-grey-light rounded-lg px-4 py-3">
-                                    <dt class="font-title font-semibold text-orange-darker">Version</dt>
+                                    <dt class="font-title font-semibold text-orange-darker">Published Version</dt>
                                     <dd>{{ latestVersion.versionNumber }}</dd>
+                                    <dt class="font-title font-semibold text-orange-darker">Label</dt>
+                                    <dd>{{ latestVersion.label || '—' }}</dd>
                                     <dt class="font-title font-semibold text-orange-darker">Published At</dt>
                                     <dd class="font-title">{{ formatPublishedAt(latestVersion.publishedAt) }}</dd>
                                     <dt class="font-title font-semibold text-orange-darker">ID</dt>
