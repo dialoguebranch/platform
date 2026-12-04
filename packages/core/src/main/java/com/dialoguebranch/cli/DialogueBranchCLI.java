@@ -569,7 +569,9 @@ public class DialogueBranchCLI {
 			return;
 		ProjectMetaData meta = Objects.requireNonNull(project.getMetaData(),
 				"A project loaded from a metadata file has no ProjectMetaData");
-		System.out.println("\nLoaded project: " + meta.getName() + " (v" + meta.getVersion() + ")\n");
+		String label = meta.getLabel();
+		System.out.println("\nLoaded project: " + meta.getName()
+				+ (label == null || label.isEmpty() ? "" : " (" + label + ")") + "\n");
 
 		boolean inProject = true;
 		while (inProject) {

@@ -74,11 +74,11 @@ Without going into the question of how to store this information, we first descr
 A Dialogue Branch Project should define the following basic metadata elements:
 
 * Name — A Dialogue Branch Project has a name, which can be any string. This is the only required piece of metadata.
-* Version — A Dialogue Branch Project has a free-form version indicator (e.g. `v0.1.0`), which can be any string. Optional, defaults to an empty string.
+* Label — A Dialogue Branch Project has a free-form label (e.g. `v0.1.0`), which can be any string. Optional, defaults to an empty string. This is unrelated to a project's *published version* — an auto-incrementing number the Web Service assigns each time a project is published, with no meaning in a set of files; the label is never used to decide that number.
 * Description — A Dialogue Branch Project has a description, which can be any string of any length.
 
 ::: info Note
-When a project is stored in the Web Service's database rather than as files, its name is limited to 255 characters, to ensure compatibility between Dialogue Branch Projects that are stored as files vs Dialogue Branch Projects stored in a relational database. This limit does not apply to the version or description, nor to any of these fields when working with project files directly.
+When a project is stored in the Web Service's database rather than as files, its name is limited to 255 characters, to ensure compatibility between Dialogue Branch Projects that are stored as files vs Dialogue Branch Projects stored in a relational database. This limit does not apply to the label or description, nor to any of these fields when working with project files directly.
 :::
 
 ::: info Note
@@ -107,11 +107,11 @@ A **Speaker** has:
 
 ## Dialogue Branch Project Metadata file
 
-A Dialogue Branch Project's metadata is stored in a `dlb-project.xml` file at the root of the project. The root element is `dlb-project`, with a required `name` attribute and optional `version` and `slug` attributes. `slug` (shown below) is normally only populated by the Web Service, when it writes out a project's metadata as part of its Export Project feature — see the Note on `projectSlug` above; when hand-authoring a project file yourself, you can safely omit it:
+A Dialogue Branch Project's metadata is stored in a `dlb-project.xml` file at the root of the project. The root element is `dlb-project`, with a required `name` attribute and optional `label` and `slug` attributes. `slug` (shown below) is normally only populated by the Web Service, when it writes out a project's metadata as part of its Export Project feature — see the Note on `projectSlug` above; when hand-authoring a project file yourself, you can safely omit it:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<dlb-project name="My Dialogue Branch Project" version="1" slug="my-dialogue-branch-project">
+<dlb-project name="My Dialogue Branch Project" label="v0.1.0" slug="my-dialogue-branch-project">
   <description>A short description of this project.
 
   Descriptions may span multiple lines.</description>

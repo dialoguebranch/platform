@@ -73,7 +73,7 @@ public class ProjectMetaDataWriterTest {
 
 		assertEquals("Demo Project", parsed.getName());
 		assertEquals("A round-trip fixture.", parsed.getDescription());
-		assertEquals("3", parsed.getVersion());
+		assertEquals("3", parsed.getLabel());
 		assertEquals("demo-project", parsed.getSlug());
 
 		LanguageMap parsedLanguages = parsed.getLanguageMap();
