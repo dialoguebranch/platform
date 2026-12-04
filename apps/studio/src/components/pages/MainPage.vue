@@ -209,7 +209,7 @@ function onProjectConfigured(updated) {
     }
 }
 
-// Whether the currently selected project's draft metadata (display name, description,
+// Whether the currently selected project's draft metadata (display name, description, label,
 // translation-language registry or speakers) differs from what's currently published — seeded on
 // mount (see onMounted above) and refreshed after every Configure Project save. The same moments
 // load the project's draft speakers for the node editor (#396).
@@ -219,6 +219,7 @@ function refreshProjectMetadataChanged(project) {
     setProjectSpeakers(project.draftSpeakers);
     projectMetadataChanged.value = project.draftDisplayName !== (project.latestVersion?.displayName ?? null)
         || project.draftDescription !== (project.latestVersion?.description ?? null)
+        || project.draftLabel !== (project.latestVersion?.label ?? null)
         || (project.draftTranslationLanguages ?? []).some((l) => l.isNew || l.isDeleted)
         || speakersDiffer(project.draftSpeakers, project.latestVersion?.speakers);
 }

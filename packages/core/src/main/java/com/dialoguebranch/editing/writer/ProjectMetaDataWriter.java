@@ -77,7 +77,7 @@ public class ProjectMetaDataWriter {
 		root.setAttribute("name", projectMetaData.getName());
 		if (projectMetaData.getSlug() != null)
 			root.setAttribute("slug", projectMetaData.getSlug());
-		root.setAttribute("version", projectMetaData.getVersion());
+		root.setAttribute("label", projectMetaData.getLabel());
 
 		Element description = document.createElement("description");
 		description.setTextContent(projectMetaData.getDescription());

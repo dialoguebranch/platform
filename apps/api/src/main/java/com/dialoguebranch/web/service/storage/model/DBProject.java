@@ -67,6 +67,9 @@ public class DBProject {
 	@Column(name = "draft_description", columnDefinition = "TEXT")
 	private String draftDescription;
 
+	@Column(name = "draft_label")
+	private String draftLabel;
+
 	@OneToOne(fetch = FetchType.EAGER)
 	@JoinColumn(name = "latest_version_id")
 	private DBProjectVersion latestVersion;
@@ -196,6 +199,26 @@ public class DBProject {
 	 */
 	public void setDraftDescription(String draftDescription) {
 		this.draftDescription = draftDescription;
+	}
+
+	/**
+	 * Returns the draft (working-copy) free-form label of this project, edited independently of
+	 * the published label (see {@link DBProjectVersion#getLabel()}) until the project is next
+	 * published.
+	 *
+	 * @return the draft label.
+	 */
+	public String getDraftLabel() {
+		return draftLabel;
+	}
+
+	/**
+	 * Sets the draft free-form label of this project.
+	 *
+	 * @param draftLabel the draft label.
+	 */
+	public void setDraftLabel(String draftLabel) {
+		this.draftLabel = draftLabel;
 	}
 
 	/**

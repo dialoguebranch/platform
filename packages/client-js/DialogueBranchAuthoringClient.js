@@ -111,21 +111,23 @@ export class DialogueBranchAuthoringClient extends BaseClient {
      * language dialogues are authored in.
      * @param {string} sourceLanguageName Human-readable name of the source language (e.g.
      * `"English"`).
+     * @param {string} [label] A free-form label for the project (e.g. `"v0.1.0"`), unrelated to
+     * its published version number.
      * @returns {Promise<Object>} The created project.
      */
-    createProject(slug, displayName, description, sourceLanguageCode, sourceLanguageName) {
+    createProject(slug, displayName, description, sourceLanguageCode, sourceLanguageName, label = '') {
         const url = this._baseUrl + "/project/create-project";
 
         return this._fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ slug, displayName, description, sourceLanguageCode, sourceLanguageName }),
+            body: JSON.stringify({ slug, displayName, description, label, sourceLanguageCode, sourceLanguageName }),
         })
         .then((response) => this._handleResponse(response));
     }
 
     /**
-     * Returns a project's full metadata — draft display name/description, source and
+     * Returns a project's full metadata — draft display name/description/label, source and
      * translation languages, and its `latestVersion` (or `null` if never published).
      *
      * @param {string} projectSlug The project's slug.
@@ -148,15 +150,16 @@ export class DialogueBranchAuthoringClient extends BaseClient {
      * @param {string} projectSlug The project's slug.
      * @param {string} displayName The new draft display name.
      * @param {string} description The new draft description.
+     * @param {string} [label] The new draft label.
      * @returns {Promise<Object>} The updated project.
      */
-    updateProject(projectSlug, displayName, description) {
+    updateProject(projectSlug, displayName, description, label = '') {
         const url = this._baseUrl + "/project/update-project?projectSlug=" + encodeURIComponent(projectSlug);
 
         return this._fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ displayName, description }),
+            body: JSON.stringify({ displayName, description, label }),
         }).then((response) => this._handleResponse(response));
     }
 
@@ -169,6 +172,7 @@ export class DialogueBranchAuthoringClient extends BaseClient {
      * @param {Object} draft
      * @param {string} [draft.displayName] The new draft display name.
      * @param {string} [draft.description] The new draft description.
+     * @param {string} [draft.label] The new draft label.
      * @param {string[]} [draft.removeLanguageIds] Ids of translation languages to remove.
      * @param {{translationLanguageName: string, translationLanguageCode: string}[]} [draft.addLanguages]
      * New translation languages to add.
@@ -179,13 +183,13 @@ export class DialogueBranchAuthoringClient extends BaseClient {
      * `previousName` renames that speaker, in the project's nodes and translations too.
      * @returns {Promise<Object>} The updated project.
      */
-    updateProjectDraft(projectSlug, { displayName, description, removeLanguageIds, addLanguages, updateLanguages, speakers }) {
+    updateProjectDraft(projectSlug, { displayName, description, label, removeLanguageIds, addLanguages, updateLanguages, speakers }) {
         const url = this._baseUrl + "/project/update-draft?projectSlug=" + encodeURIComponent(projectSlug);
 
         return this._fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ displayName, description, removeLanguageIds, addLanguages, updateLanguages, speakers }),
+            body: JSON.stringify({ displayName, description, label, removeLanguageIds, addLanguages, updateLanguages, speakers }),
         }).then((response) => this._handleResponse(response));
     }
 

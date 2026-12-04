@@ -143,7 +143,7 @@ public class ProjectMetaDataParser {
 		// Optional — 'slug' is only present in metadata produced by the web service's Export
 		// Project feature; absent from hand-authored or classpath seed metadata.
 		String slug = reader.getAttributeValue(null, "slug");
-		String version = reader.getAttributeValue(null, "version");
+		String label = reader.getAttributeValue(null, "label");
 
 		String description = "";
 		@Nullable LanguageMap languageMap = null;
@@ -167,7 +167,7 @@ public class ProjectMetaDataParser {
 		}
 
 		ProjectMetaData result = new ProjectMetaData(name, description,
-				version != null ? version : "");
+				label != null ? label : "");
 		if (slug != null)
 			result.setSlug(slug);
 		if (languageMap != null)

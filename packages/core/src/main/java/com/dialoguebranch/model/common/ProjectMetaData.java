@@ -66,8 +66,8 @@ public class ProjectMetaData {
 	/** A free-form description of the Dialogue Branch project */
 	private final String description;
 
-	/** A free-form version indicator of the Dialogue Branch project */
-	private final String version;
+	/** A free-form label for the Dialogue Branch project (e.g. {@code v0.1.0}) */
+	private final String label;
 
 	/** The mapping object of source- and translation languages available in this project */
 	private @Nullable LanguageMap languageMap;
@@ -96,12 +96,12 @@ public class ProjectMetaData {
 	 *
 	 * @param name a descriptive name of the Dialogue Branch project.
 	 * @param description a textual description of this Dialogue Branch project.
-	 * @param version free-form version information (e.g. {@code v0.1.0}).
+	 * @param label a free-form label for this Dialogue Branch project (e.g. {@code v0.1.0}).
 	 */
-	public ProjectMetaData(String name, String description, String version) {
+	public ProjectMetaData(String name, String description, String label) {
 		this.name = name;
 		this.description = description;
-		this.version = version;
+		this.label = label;
 	}
 
 	// ----------------------------------------------------------- //
@@ -170,12 +170,12 @@ public class ProjectMetaData {
 	}
 
 	/**
-	 * Returns the free-form version indicator of this Dialogue Branch project.
+	 * Returns the free-form label of this Dialogue Branch project.
 	 *
-	 * @return the free-form version indicator of this Dialogue Branch project.
+	 * @return the free-form label of this Dialogue Branch project.
 	 */
-	public String getVersion() {
-		return version;
+	public String getLabel() {
+		return label;
 	}
 
 	/**
@@ -402,7 +402,7 @@ public class ProjectMetaData {
 		result += "[name:"+name+"]\n";
 		result += "[basePath:"+basePath+"]\n";
 		result += "[description:"+description+"]\n";
-		result += "[version:"+version+"]\n";
+		result += "[label:"+label+"]\n";
 		if(languageMap != null)
 			result += languageMap.toString();
 		for (Speaker speaker : speakers)

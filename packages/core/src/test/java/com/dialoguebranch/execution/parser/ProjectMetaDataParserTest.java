@@ -67,7 +67,7 @@ public class ProjectMetaDataParserTest {
 	@Test
 	public void parsesValidMetadata() throws Exception {
 		ProjectMetaData meta = ProjectMetaDataParser.parse(metadataFile("""
-			<dlb-project name="Demo" version="3">
+			<dlb-project name="Demo" label="3">
 				<description>A demo project.</description>
 				<language-map>
 					<source-language code="en" name="English"/>
@@ -78,7 +78,7 @@ public class ProjectMetaDataParserTest {
 			"""));
 
 		assertEquals("Demo", meta.getName());
-		assertEquals("3", meta.getVersion());
+		assertEquals("3", meta.getLabel());
 		LanguageMap languages = meta.getLanguageMap();
 		assertEquals("en", languages.getSourceLanguage().getCode());
 		assertEquals(2, languages.getTranslationLanguages().size());
@@ -100,7 +100,7 @@ public class ProjectMetaDataParserTest {
 	@Test
 	public void parsingAStreamProducesTheSameContentAsParsingAFile() throws Exception {
 		String xml = """
-			<dlb-project name="Demo" version="3">
+			<dlb-project name="Demo" label="3">
 				<description>A demo project.</description>
 				<language-map>
 					<source-language code="en" name="English"/>
@@ -116,7 +116,7 @@ public class ProjectMetaDataParserTest {
 		}
 
 		assertEquals("Demo", meta.getName());
-		assertEquals("3", meta.getVersion());
+		assertEquals("3", meta.getLabel());
 		assertEquals("en", meta.getLanguageMap().getSourceLanguage().getCode());
 	}
 
@@ -148,7 +148,7 @@ public class ProjectMetaDataParserTest {
 
 	@Test
 	public void rejectsMissingProjectName() throws Exception {
-		File file = metadataFile("<dlb-project version=\"1\"></dlb-project>");
+		File file = metadataFile("<dlb-project label=\"1\"></dlb-project>");
 		assertThrows(ParseException.class, () -> ProjectMetaDataParser.parse(file));
 	}
 

@@ -75,7 +75,7 @@ public class ExecutableProjectLoadTest {
 		File root = folder.newFolder();
 		Files.writeString(root.toPath().resolve("dlb-project.xml"),
 				"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
-				+ "<dlb-project name=\"Load Test\" slug=\"load-test\" version=\"1\">\n"
+				+ "<dlb-project name=\"Load Test\" slug=\"load-test\" label=\"1\">\n"
 				+ "\t<description>A project for load tests.</description>\n"
 				+ "\t<language-map>\n"
 				+ "\t\t<source-language name=\"English\" code=\"en\" />\n"

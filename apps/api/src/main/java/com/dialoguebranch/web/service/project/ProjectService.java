@@ -165,9 +165,10 @@ public class ProjectService {
 	}
 
 	/**
-	 * Creates and persists a new project with the given attributes and source language. Does not
-	 * create any dialogue content — used both by seed projects (which define their own dialogues
-	 * from source files) and by {@link #createProjectWithStarterDialogue} as its base step.
+	 * Creates and persists a new project with the given attributes and source language, and no
+	 * label. Does not create any dialogue content — used both by seed projects (which define their
+	 * own dialogues from source files) and by {@link #createProjectWithStarterDialogue} as its base
+	 * step.
 	 *
 	 * @param slug               the unique project slug.
 	 * @param displayName        the human-readable display name.
@@ -178,6 +179,26 @@ public class ProjectService {
 	 */
 	public DBProject createProject(String slug, String displayName, String description,
 									String sourceLanguageCode, String sourceLanguageName) {
+		return createProject(slug, displayName, description, null, sourceLanguageCode,
+				sourceLanguageName);
+	}
+
+	/**
+	 * Creates and persists a new project with the given attributes, label and source language.
+	 * Does not create any dialogue content — used both by seed projects (which define their own
+	 * dialogues from source files) and by {@link #createProjectWithStarterDialogue} as its base
+	 * step.
+	 *
+	 * @param slug               the unique project slug.
+	 * @param displayName        the human-readable display name.
+	 * @param description        the project description.
+	 * @param label              the project's free-form label, or {@code null} for none.
+	 * @param sourceLanguageCode the ISO code of the project's source language.
+	 * @param sourceLanguageName the human-readable name of the project's source language.
+	 * @return the newly created {@link DBProject}.
+	 */
+	public DBProject createProject(String slug, String displayName, String description,
+			String label, String sourceLanguageCode, String sourceLanguageName) {
 		Instant now = Instant.now();
 		DBProject project = new DBProject();
 		project.setSlug(slug);
@@ -185,6 +206,7 @@ public class ProjectService {
 		// is seeded here, with the values provided at creation.
 		project.setDraftDisplayName(displayName);
 		project.setDraftDescription(description);
+		project.setDraftLabel(label);
 		project.setSourceLanguageCode(sourceLanguageCode);
 		project.setSourceLanguageName(sourceLanguageName);
 		project.setCreatedAt(now);
@@ -195,20 +217,23 @@ public class ProjectService {
 	/**
 	 * Creates and persists a new project exactly as {@link #createProject}, and additionally
 	 * creates a starter draft dialogue named {@code "default"} with a single {@code "Start"} node
-	 * and a preamble saying it was generated automatically, so every new project authored through the API has something to run immediately. Used only by
-	 * the {@code /create-project} endpoint (the "Create New Project" wizard flow).
+	 * and a preamble saying it was generated automatically, so every new project authored through
+	 * the API has something to run immediately. Used only by the {@code /create-project} endpoint
+	 * (the "Create New Project" wizard flow).
 	 *
 	 * @param slug               the unique project slug.
 	 * @param displayName        the human-readable display name.
 	 * @param description        the project description.
+	 * @param label              the project's free-form label, or {@code null} for none.
 	 * @param sourceLanguageCode the ISO code of the project's source language.
 	 * @param sourceLanguageName the human-readable name of the project's source language.
 	 * @return the newly created {@link DBProject}.
 	 */
 	@Transactional
 	public DBProject createProjectWithStarterDialogue(String slug, String displayName,
-			String description, String sourceLanguageCode, String sourceLanguageName) {
-		DBProject project = createProject(slug, displayName, description,
+			String description, String label, String sourceLanguageCode,
+			String sourceLanguageName) {
+		DBProject project = createProject(slug, displayName, description, label,
 				sourceLanguageCode, sourceLanguageName);
 
 		DBDraftDialogue dialogue = draftDialogueService.createDialogue(project, DEFAULT_DIALOGUE_NAME);

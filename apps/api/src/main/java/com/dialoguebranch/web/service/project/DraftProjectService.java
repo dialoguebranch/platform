@@ -97,19 +97,21 @@ public class DraftProjectService {
 	// ------------------------------------------------------------------ //
 
 	/**
-	 * Updates the draft display name and description of the given project. This does not affect
-	 * the project's published {@code displayName}/{@code description} until the project is next
-	 * published.
+	 * Updates the draft display name, description and label of the given project. This does not
+	 * affect the project's published {@code displayName}/{@code description}/{@code label} until
+	 * the project is next published.
 	 *
 	 * @param project     the project to update.
 	 * @param displayName the new draft display name.
 	 * @param description the new draft description.
+	 * @param label       the new draft label.
 	 * @return the updated {@link DBProject}.
 	 */
 	public DBProject updateDraftMetadata(DBProject project, String displayName,
-			String description) {
+			String description, String label) {
 		project.setDraftDisplayName(displayName);
 		project.setDraftDescription(description);
+		project.setDraftLabel(label);
 		project.setUpdatedAt(Instant.now());
 		return projectRepository.save(project);
 	}
@@ -280,8 +282,8 @@ public class DraftProjectService {
 
 	/**
 	 * Applies every change a single "Save Draft" in the Configure Project window can make —
-	 * display name/description, translation-language removals, additions, and renames — as one
-	 * atomic batch: the whole request is validated up front (collecting every problem found, not
+	 * display name/description/label, translation-language removals, additions, and renames — as
+	 * one atomic batch: the whole request is validated up front (collecting every problem found, not
 	 * just the first), and either all of it is applied or, if any problems were found, none of it
 	 * is.
 	 *
@@ -294,6 +296,7 @@ public class DraftProjectService {
 	 * @param project           the project to update.
 	 * @param displayName       the new draft display name.
 	 * @param description       the new draft description.
+	 * @param label             the new draft label.
 	 * @param removeLanguageIds ids of existing draft translation languages to mark pending
 	 *                          deletion.
 	 * @param addLanguages      new draft translation languages to add.
@@ -310,7 +313,8 @@ public class DraftProjectService {
 	 */
 	@Transactional
 	public DBProject updateDraft(DBProject project, String displayName, String description,
-			List<UUID> removeLanguageIds, List<AddTranslationLanguagePayload> addLanguages,
+			String label, List<UUID> removeLanguageIds,
+			List<AddTranslationLanguagePayload> addLanguages,
 			List<UpdateDraftLanguagePayload> updateLanguages, List<SpeakerPayload> speakers)
 			throws BadRequestException {
 		// The caller (ProjectController) loads `project` via its own, already-completed query, so
@@ -474,7 +478,7 @@ public class DraftProjectService {
 
 		// Nothing below can fail anymore — every id resolved, and the resulting set of codes is
 		// conflict-free — so apply everything.
-		updateDraftMetadata(project, displayName, description);
+		updateDraftMetadata(project, displayName, description, label);
 		for (DBDraftTranslationLanguage language : resolvedRemovals) {
 			boolean wasNew = language.getIsNew();
 			removeDraftLanguage(language);

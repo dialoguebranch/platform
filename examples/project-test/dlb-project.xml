@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<dlb-project name="Dialogue Branch Showcase" slug="default-test" version="2">
+<dlb-project name="Dialogue Branch Showcase" slug="default-test" label="2">
 	<description>A tour of everything the Dialogue Branch language can do — nodes, replies, variables, conditionals, randomness, actions and input — plus a few longer, real-feeling conversations.</description>
 	<language-map>
 		<source-language name="English" code="en" />

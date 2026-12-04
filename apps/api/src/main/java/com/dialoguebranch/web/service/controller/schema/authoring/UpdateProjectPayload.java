@@ -29,7 +29,7 @@
 package com.dialoguebranch.web.service.controller.schema.authoring;
 
 /**
- * Request payload for updating a project's display name and description.
+ * Request payload for updating a project's display name, description and label.
  *
  * @author Harm op den Akker
  */
@@ -40,6 +40,7 @@ public class UpdateProjectPayload {
 
 	private String displayName;
 	private String description;
+	private String label;
 
 	/**
 	 * Returns the human-readable display name to update the project with.
@@ -68,4 +69,18 @@ public class UpdateProjectPayload {
 	 * @param description the description to update the project with.
 	 */
 	public void setDescription(String description) { this.description = description; }
+
+	/**
+	 * Returns the label to update the project with.
+	 *
+	 * @return the label to update the project with.
+	 */
+	public String getLabel() { return label; }
+
+	/**
+	 * Sets the label to update the project with.
+	 *
+	 * @param label the label to update the project with.
+	 */
+	public void setLabel(String label) { this.label = label; }
 }

@@ -150,10 +150,11 @@ public class DraftDiscardService {
 
 	/**
 	 * Discards all of a project's draft changes (#364): makes its draft identical to its latest
-	 * published version again. Its display name and description, and its translation languages
-	 * (added ones removed, removed ones restored, renamed ones renamed back), become the published
-	 * ones; dialogues that were never published are removed; and every other dialogue, including
-	 * one pending deletion, is rebuilt from its published version, with its published name.
+	 * published version again. Its display name, description and label, and its translation
+	 * languages (added ones removed, removed ones restored, renamed ones renamed back), become the
+	 * published ones; dialogues that were never published are removed; and every other dialogue,
+	 * including one pending deletion, is rebuilt from its published version, with its published
+	 * name.
 	 *
 	 * @param project the project.
 	 * @return how many dialogues were reverted and removed.
@@ -174,6 +175,7 @@ public class DraftDiscardService {
 
 		project.setDraftDisplayName(latest.getDisplayName());
 		project.setDraftDescription(latest.getDescription());
+		project.setDraftLabel(latest.getLabel());
 		project.setUpdatedAt(Instant.now());
 		projectRepository.save(project);
 		// The published speakers (#394), in their order
