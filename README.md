@@ -64,7 +64,20 @@ cd apps/api
 The API starts on [http://localhost:8089/dlb-web-service](http://localhost:8089/dlb-web-service).  
 Swagger UI: [http://localhost:8089/dlb-web-service/swagger-ui.html](http://localhost:8089/dlb-web-service/swagger-ui.html)
 
-### 3. Run Studio
+### 3. Run the BFF
+
+```bash
+cd apps/bff
+DLB_BFF_POST_LOGIN_REDIRECT_URL=http://localhost:5173/ ./gradlew bootRun
+```
+
+The BFF starts on [http://localhost:8082](http://localhost:8082). The env var override is
+required here: without it, Keycloak sends your browser back to the BFF's own origin after login
+instead of Studio's dev server below, and you'll land on a Whitelabel error page. (`docker compose
+--profile api`/`--profile studio` already set this for you, it only matters when running the BFF
+directly like this.)
+
+### 4. Run Studio
 
 ```bash
 cd apps/studio
