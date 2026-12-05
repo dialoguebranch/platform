@@ -363,7 +363,7 @@ function confirmPurge() {
                             >[Read less...]</span>
                         </div>
                         <div v-if="project.latestVersion" class="text-xs text-grey-dark mt-2">
-                            <span class="font-bold">Version</span> {{ project.latestVersion.versionNumber }}
+                            <span class="font-bold">Published Version</span> {{ project.latestVersion.versionNumber }}
                         </div>
                         <div v-else class="text-xs text-orange-darker mt-2 italic">No published version</div>
                     </button>

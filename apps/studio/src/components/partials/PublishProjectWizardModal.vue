@@ -61,7 +61,7 @@ function loadNextVersion() {
             nextVersionNumber.value = version;
         })
         .catch(() => {
-            nextVersionError.value = 'Could not determine the next version number. Please try again.';
+            nextVersionError.value = 'Could not determine the next published version number. Please try again.';
         })
         .finally(() => {
             loadingNextVersion.value = false;
@@ -142,7 +142,7 @@ function submitPublish() {
                         <p class="text-sm text-grey-dark">
                             Publishing takes the current draft state of every dialogue in
                             <strong>{{ projectDisplayName }}</strong> and creates a new, immutable
-                            project version from it. That version immediately becomes what runs live
+                            published version from it. That published version immediately becomes what runs live
                             &mdash; replacing what's currently published &mdash; and this cannot be
                             undone. Any pending changes to the project's settings &mdash; its
                             display name, description, label, and translation languages, from the
@@ -220,7 +220,7 @@ function submitPublish() {
                         </div>
                         <div v-if="loadingNextVersion" class="flex items-center gap-2 text-sm text-grey-dark">
                             <FontAwesomeIcon icon="fa-solid fa-circle-notch" class="animate-spin" />
-                            Determining the next version number...
+                            Determining the next published version number...
                         </div>
                         <div v-else-if="nextVersionError" class="flex items-center gap-2 border border-red-dark/40 bg-red-dark/10 text-red-dark rounded-xl px-4 py-3 text-sm font-title">
                             <FontAwesomeIcon icon="fa-solid fa-circle-exclamation" class="shrink-0" />
@@ -229,7 +229,7 @@ function submitPublish() {
                         </div>
                         <p v-else class="text-sm text-grey-dark">
                             This will publish <strong>{{ projectDisplayName }}</strong> as
-                            <strong>version {{ nextVersionNumber }}</strong>, immediately replacing
+                            <strong>published version {{ nextVersionNumber }}</strong>, immediately replacing
                             what's currently live. This cannot be undone.
                         </p>
                     </template>
