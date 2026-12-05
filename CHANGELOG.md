@@ -23,6 +23,9 @@ and this project adheres to a single monorepo-wide version declared in `global.j
   matching field) is renamed to `label`, to stop it being confused with a project's *published
   version* — an unrelated, auto-incrementing number the Web Service assigns at publish time
   ([#505](https://github.com/dialoguebranch/platform/issues/505)).
+- Studio and the Studio guide now call a project's published version number its *published
+  version* throughout the publish flow and project selector, distinguishing it from the
+  project label and unrelated API or release versions ([#506](https://github.com/dialoguebranch/platform/issues/506)).
 
 ### Fixed
 

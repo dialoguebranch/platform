@@ -537,7 +537,7 @@ function onResizePanels() {
                             Project
                         </span>
                         <span class="font-title text-sm font-bold text-white">{{ state.selectedProject?.displayName }}</span>
-                        <span class="font-mono text-[10px] text-orange-light">{{ state.selectedProject?.slug }}<template v-if="state.selectedProject?.latestVersion"> (v{{ state.selectedProject.latestVersion.versionNumber }})</template></span>
+                        <span class="font-mono text-[10px] text-orange-light">{{ state.selectedProject?.slug }}<template v-if="state.selectedProject?.latestVersion"> (published version {{ state.selectedProject.latestVersion.versionNumber }})</template></span>
                     </div>
                     <FontAwesomeIcon :icon="projectMenuOpen ? 'fa-solid fa-caret-up' : 'fa-solid fa-caret-down'" class="text-orange-light text-xs" />
                 </button>
