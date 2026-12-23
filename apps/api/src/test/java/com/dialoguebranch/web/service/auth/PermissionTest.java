@@ -16,12 +16,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class PermissionTest {
 
 	@Test
-	void exactlyTheOwnDataReadPermissionsAreReadOnly() {
+	void exactlyTheOwnDataReadPermissionsAndPublishedTestsAreReadOnly() {
 		Set<Permission> readOnly = EnumSet.allOf(Permission.class).stream()
 				.filter(Permission::isReadOnly)
 				.collect(Collectors.toCollection(() -> EnumSet.noneOf(Permission.class)));
 		assertEquals(EnumSet.of(Permission.VARIABLE_READ_OWN, Permission.VARIABLE_READ_OWN_HISTORY,
-				Permission.LOG_READ_OWN), readOnly);
+				Permission.LOG_READ_OWN, Permission.DIALOGUE_TEST_PUBLISHED), readOnly);
 	}
 
 }

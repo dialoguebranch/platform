@@ -153,6 +153,37 @@ class SupervisorRoleIntegrationTest {
 	}
 
 	@Test
+	void aSupervisorCanTestRunAPublishedDialogueFromACopyOfAParticipantsVariables() throws Exception {
+		String participant = participantWithData("session-" + UUID.randomUUID());
+		String supervisor = newSubject();
+
+		mockMvc.perform(as(post("/v1/test-session/set-variable").param("projectSlug", PROJECT)
+						.param("name", "mood").param("value", "great").param("timeZone", "UTC")
+						.param("delegateUser", participant), supervisor, "supervisor"))
+				.andExpect(status().isNoContent());
+		mockMvc.perform(as(post("/v1/test-session/start").param("projectSlug", PROJECT)
+						.param("dialogueName", "basic").param("language", "en").param("timeZone", "UTC")
+						.param("content", "published").param("delegateUser", participant),
+						supervisor, "supervisor"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.testSessionId").isNotEmpty());
+
+		// The test wrote to the supervisor's copy only, never to the participant's own variables.
+		mockMvc.perform(as(get("/v1/variables/get").param("projectSlug", PROJECT)
+						.param("timeZone", "UTC").param("delegateUser", participant),
+						supervisor, "supervisor"))
+				.andExpect(jsonPath("$[0].value").value("fine"));
+	}
+
+	@Test
+	void aSupervisorCannotTestRunDraftContent() throws Exception {
+		mockMvc.perform(as(post("/v1/test-session/start").param("projectSlug", PROJECT)
+						.param("dialogueName", "basic").param("language", "en").param("timeZone", "UTC"),
+						newSubject(), "supervisor"))
+				.andExpect(status().isForbidden());
+	}
+
+	@Test
 	void aSupervisorCanListAProjectsDialoguesAndVariables() throws Exception {
 		String supervisor = newSubject();
 		mockMvc.perform(as(get("/v1/dialogue/list-dialogues").param("projectSlug", PROJECT),

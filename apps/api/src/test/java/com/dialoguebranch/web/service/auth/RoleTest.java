@@ -64,11 +64,12 @@ class RoleTest {
 	}
 
 	@Test
-	void supervisorIsExactlyParticipantPlusReadOnlyDelegationAndProjectOverview() {
+	void supervisorIsExactlyParticipantPlusReadOnlyDelegationProjectOverviewAndPublishedTests() {
 		Set<Permission> expected = EnumSet.copyOf(Role.PARTICIPANT.getPermissions());
 		expected.add(Permission.USER_DELEGATE_READ);
 		expected.add(Permission.DIALOGUE_LIST);
 		expected.add(Permission.VARIABLE_INSPECT_PROJECT);
+		expected.add(Permission.DIALOGUE_TEST_PUBLISHED);
 		assertEquals(expected, Role.SUPERVISOR.getPermissions());
 	}
 
@@ -79,6 +80,14 @@ class RoleTest {
 		assertFalse(Role.SUPERVISOR.allows(Permission.DIALOGUE_AUTHOR));
 		assertFalse(Role.SUPERVISOR.allows(Permission.DIALOGUE_TEST));
 		assertFalse(Role.SUPERVISOR.allows(Permission.PROJECT_READ));
+	}
+
+	@Test
+	void supervisorAndEditorMayTestRunPublishedDialogues() {
+		assertTrue(Role.SUPERVISOR.allows(Permission.DIALOGUE_TEST_PUBLISHED));
+		assertTrue(Role.EDITOR.allows(Permission.DIALOGUE_TEST_PUBLISHED));
+		assertFalse(Role.PARTICIPANT.allows(Permission.DIALOGUE_TEST_PUBLISHED));
+		assertTrue(Permission.DIALOGUE_TEST_PUBLISHED.isReadOnly());
 	}
 
 	@Test

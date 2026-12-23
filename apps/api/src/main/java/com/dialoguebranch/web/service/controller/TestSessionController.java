@@ -79,9 +79,9 @@ import java.util.Map;
 
 /**
  * Controller for the {@code /test-session/...} end-points of the Dialogue Branch Web Service.
- * These end-points let authorised users (with the {@code editor} or {@code admin} role) test-run
- * a dialogue: its current draft content without requiring it to be published first, or its
- * published content (#411).
+ * These end-points let authorised users test-run a dialogue: its current draft content without
+ * requiring it to be published first ({@code editor} or {@code admin}), or its published content
+ * (#411), which a {@code supervisor} may also do, from a copy of another user's variables.
  *
  * <p>This is a deliberately separate, ephemeral execution path — see
  * {@link TestSessionService} — and does not touch the published-dialogue execution end-points
@@ -201,7 +201,8 @@ public class TestSessionController {
 							DialogueMessageFactory.generateDialogueMessage(result.executeNodeResult());
 					return new TestSessionMessage(result.sessionId(), message);
 				},
-				version, response, delegateUser, Permission.DIALOGUE_TEST);
+				version, response, delegateUser, content.equals("published")
+						? Permission.DIALOGUE_TEST_PUBLISHED : Permission.DIALOGUE_TEST);
 	}
 
 	/**
@@ -267,7 +268,7 @@ public class TestSessionController {
 					return new NullableResponse<>(
 							DialogueMessageFactory.generateDialogueMessage(nextNode));
 				},
-				version, response, "", Permission.DIALOGUE_TEST);
+				version, response, "", Permission.DIALOGUE_TEST_PUBLISHED);
 	}
 
 	/**
@@ -305,7 +306,7 @@ public class TestSessionController {
 						throw ControllerFunctions.createHttpException(e);
 					}
 				},
-				version, response, "", Permission.DIALOGUE_TEST);
+				version, response, "", Permission.DIALOGUE_TEST_PUBLISHED);
 	}
 
 	/**
@@ -336,7 +337,7 @@ public class TestSessionController {
 							testSessionService.getSession(testSessionId, user));
 					return null;
 				},
-				version, response, "", Permission.DIALOGUE_TEST);
+				version, response, "", Permission.DIALOGUE_TEST_PUBLISHED);
 	}
 
 	/**
@@ -379,7 +380,7 @@ public class TestSessionController {
 							.sorted(Comparator.comparing(Variable::getName))
 							.toList();
 				},
-				version, response, delegateUser, Permission.DIALOGUE_TEST);
+				version, response, delegateUser, Permission.DIALOGUE_TEST_PUBLISHED);
 	}
 
 	/**
@@ -437,7 +438,7 @@ public class TestSessionController {
 					}
 					return null;
 				},
-				version, response, delegateUser, Permission.DIALOGUE_TEST);
+				version, response, delegateUser, Permission.DIALOGUE_TEST_PUBLISHED);
 	}
 
 	/**
@@ -473,7 +474,7 @@ public class TestSessionController {
 							findProject(projectSlug));
 					return null;
 				},
-				version, response, delegateUser, Permission.DIALOGUE_TEST);
+				version, response, delegateUser, Permission.DIALOGUE_TEST_PUBLISHED);
 	}
 
 	/** The authenticated user running the test (who may be acting for someone else). */
