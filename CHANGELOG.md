@@ -19,6 +19,10 @@ and this project adheres to a single monorepo-wide version declared in `global.j
 
 ### Changed
 
+- Web service: the `supervisor` role may list a project's dialogues (`/dialogue/list-dialogues`)
+  and its variables (`/variables/list-project`), so a caregiver can choose a dialogue for someone
+  and fill in the variables it reads, without authoring rights.
+
 - Core: **Breaking:** `dlb-project.xml`'s free-form `version` attribute (and `ProjectMetaData`'s
   matching field) is renamed to `label`, to stop it being confused with a project's *published
   version* — an unrelated, auto-incrementing number the Web Service assigns at publish time

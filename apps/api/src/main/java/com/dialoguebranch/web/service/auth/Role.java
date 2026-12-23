@@ -104,7 +104,10 @@ public final class Role {
 				Permission.USER_ERASE));
 
 		EnumSet<Permission> supervisor = EnumSet.copyOf(participant);
-		supervisor.add(Permission.USER_DELEGATE_READ);
+		supervisor.addAll(EnumSet.of(
+				Permission.USER_DELEGATE_READ,
+				Permission.DIALOGUE_LIST,
+				Permission.VARIABLE_INSPECT_PROJECT));
 
 		PARTICIPANT = new Role(AuthenticationInfo.USER_ROLE_PARTICIPANT, participant);
 		EDITOR = new Role(AuthenticationInfo.USER_ROLE_EDITOR, editor);

@@ -64,9 +64,11 @@ class RoleTest {
 	}
 
 	@Test
-	void supervisorIsExactlyParticipantPlusReadOnlyDelegation() {
+	void supervisorIsExactlyParticipantPlusReadOnlyDelegationAndProjectOverview() {
 		Set<Permission> expected = EnumSet.copyOf(Role.PARTICIPANT.getPermissions());
 		expected.add(Permission.USER_DELEGATE_READ);
+		expected.add(Permission.DIALOGUE_LIST);
+		expected.add(Permission.VARIABLE_INSPECT_PROJECT);
 		assertEquals(expected, Role.SUPERVISOR.getPermissions());
 	}
 

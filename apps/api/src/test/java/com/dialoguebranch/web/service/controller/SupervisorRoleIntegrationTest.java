@@ -153,6 +153,28 @@ class SupervisorRoleIntegrationTest {
 	}
 
 	@Test
+	void aSupervisorCanListAProjectsDialoguesAndVariables() throws Exception {
+		String supervisor = newSubject();
+		mockMvc.perform(as(get("/v1/dialogue/list-dialogues").param("projectSlug", PROJECT),
+						supervisor, "supervisor"))
+				.andExpect(status().isOk());
+		mockMvc.perform(as(get("/v1/variables/list-project").param("projectSlug", PROJECT),
+						supervisor, "supervisor"))
+				.andExpect(status().isOk());
+	}
+
+	@Test
+	void aParticipantCannotListAProjectsDialoguesOrVariables() throws Exception {
+		String participant = newSubject();
+		mockMvc.perform(as(get("/v1/dialogue/list-dialogues").param("projectSlug", PROJECT),
+						participant, "participant"))
+				.andExpect(status().isForbidden());
+		mockMvc.perform(as(get("/v1/variables/list-project").param("projectSlug", PROJECT),
+						participant, "participant"))
+				.andExpect(status().isForbidden());
+	}
+
+	@Test
 	void aSupervisorGetsNotFoundForAnUnknownUser() throws Exception {
 		mockMvc.perform(as(get("/v1/variables/get").param("projectSlug", PROJECT)
 						.param("timeZone", "UTC").param("delegateUser", newSubject()),
