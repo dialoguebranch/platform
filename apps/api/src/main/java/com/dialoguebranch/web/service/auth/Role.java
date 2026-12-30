@@ -61,8 +61,10 @@ public final class Role {
 
 	/**
 	 * Everything {@link #PARTICIPANT} may do, plus reading other users' data through a
-	 * {@code delegateUser} on read-only end-points ({@link Permission#USER_DELEGATE_READ}). It may
-	 * never act on their behalf, and has no authoring or administration rights (#326).
+	 * {@code delegateUser} on read-only end-points ({@link Permission#USER_DELEGATE_READ}), listing
+	 * a project's dialogues and variables, and test-running published dialogues, also from a copy of
+	 * another user's variables. It may never act on their behalf, and has no authoring or
+	 * administration rights (#326).
 	 */
 	public static final Role SUPERVISOR;
 
@@ -87,6 +89,7 @@ public final class Role {
 				Permission.VARIABLE_INSPECT_PROJECT,
 				Permission.DIALOGUE_AUTHOR,
 				Permission.DIALOGUE_TEST,
+				Permission.DIALOGUE_TEST_PUBLISHED,
 				Permission.PUBLISH_READ));
 
 		EnumSet<Permission> admin = EnumSet.copyOf(editor);
@@ -104,7 +107,11 @@ public final class Role {
 				Permission.USER_ERASE));
 
 		EnumSet<Permission> supervisor = EnumSet.copyOf(participant);
-		supervisor.add(Permission.USER_DELEGATE_READ);
+		supervisor.addAll(EnumSet.of(
+				Permission.USER_DELEGATE_READ,
+				Permission.DIALOGUE_LIST,
+				Permission.VARIABLE_INSPECT_PROJECT,
+				Permission.DIALOGUE_TEST_PUBLISHED));
 
 		PARTICIPANT = new Role(AuthenticationInfo.USER_ROLE_PARTICIPANT, participant);
 		EDITOR = new Role(AuthenticationInfo.USER_ROLE_EDITOR, editor);

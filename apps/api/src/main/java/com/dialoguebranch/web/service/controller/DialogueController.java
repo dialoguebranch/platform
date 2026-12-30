@@ -1011,8 +1011,8 @@ public class DialogueController {
 	@Operation(
 		summary = "Retrieve a list of all available dialogues in the Web Service.",
 		description = "This method returns a JSON object encapsulating a list of all dialogue " +
-			"names available in the specified project. Accessible for users with the 'editor' " +
-			"or 'admin' role.")
+			"names available in the specified project. Accessible for users with the 'editor', " +
+			"'admin' or 'supervisor' role.")
 	@RequestMapping(value="/list-dialogues", method=RequestMethod.GET)
 	public DialogueListPayload listDialogues(
 		HttpServletRequest request,

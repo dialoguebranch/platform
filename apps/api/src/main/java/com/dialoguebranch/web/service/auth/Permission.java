@@ -93,10 +93,20 @@ public enum Permission {
 	DIALOGUE_AUTHOR,
 
 	/**
-	 * Test-run a dialogue against a copy of the variables: all of {@code /test-session/*}
-	 * ({@code start|progress|cancel|variables|set-variable|reset}).
+	 * Test-run a dialogue's draft content against a copy of the variables: {@code
+	 * /test-session/start} with {@code content=draft}. Everything else under {@code
+	 * /test-session/*} needs only {@link #DIALOGUE_TEST_PUBLISHED}.
 	 */
 	DIALOGUE_TEST,
+
+	/**
+	 * Test-run a dialogue's published content against a copy of the variables: {@code
+	 * /test-session/start} with {@code content=published}, and {@code
+	 * progress|back|cancel|variables|set-variable|reset}. Read-only towards users: a test session
+	 * only reads the variables it copies and never writes a user's own data, so {@link
+	 * #USER_DELEGATE_READ} lets it start from another user's copy.
+	 */
+	DIALOGUE_TEST_PUBLISHED(true),
 
 	/** Inspect publication state: {@code /publish/list-versions|next-version|verify}. */
 	PUBLISH_READ,
